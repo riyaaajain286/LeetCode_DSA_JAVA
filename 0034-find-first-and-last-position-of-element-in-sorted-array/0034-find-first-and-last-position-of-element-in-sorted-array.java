@@ -1,31 +1,42 @@
 class Solution {
     public int[] searchRange(int[] nums, int target) {
-        int[] ans={-1,-1};
-       int f=find(nums,target,true);
-       int l=find(nums,target,false);
-       ans[0]=f;
-       ans[1]=l;
-       return ans;
+        int first=firstOccurence(nums,target);
+        int last=LastOccurence(nums,target);
+        return new int[]{first,last};
     }
-    private int find(int[] nums, int target,boolean index){
-        int s=0;
+    private int firstOccurence(int[] nums,int target){
         int n=nums.length;
-        int e=n-1;
-        int ans=-1;
-        while(s<=e){
-          int m=s+(e-s)/2;
-          if(nums[m]<target) s=m+1;
-          else if(nums[m]>target) e=m-1;
-          else{
-            ans=m;
-            if (index)
-             e=m-1;
-           else{
-            s=m+1;
-          }
+        int low=0,high=n-1,ans=-1;
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(nums[mid]==target){
+                ans=mid;
+                high=mid-1;
+            }
+            else if(nums[mid]>target){
+                high=mid-1;
+            }
+            else
+               low=mid+1;
         }
-      }
         return ans;
     }
-    
+
+    private int LastOccurence(int[] nums,int target){
+        int n=nums.length;
+        int low=0,high=n-1,ans=-1;
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(nums[mid]==target){
+                ans=mid;
+                low=mid+1;
+            }
+            else if(nums[mid]>target){
+                high=mid-1;
+            }
+            else
+               low=mid+1;
+        }
+        return ans;
+    }
 }
