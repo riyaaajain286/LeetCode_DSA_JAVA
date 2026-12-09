@@ -7,14 +7,20 @@ class Solution {
             if(target==nums[mid]){
                 return true;
             }
-            else if(nums[mid]>=nums[low]){//inc.part of array
+            //duplicates cannot determine sorted half
+            if(nums[low]==nums[mid] && nums[high]==nums[mid]){
+                low++;
+                high--;
+                continue;
+            }
+            else if(nums[mid]>=nums[low]){//inc.part of array left sorted
                 if(target>=nums[low] && target<=nums[mid]){
                     high=mid-1;
                 }
                 else
                    low=mid+1;
             }
-            else if(nums[mid]<=nums[high]){
+            else if(nums[mid]<=nums[high]){//right half sorted
                 if(target>=nums[mid] && target<=nums[high])
                    low=mid+1;
                 else
