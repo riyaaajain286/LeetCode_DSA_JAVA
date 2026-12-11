@@ -1,13 +1,13 @@
 class Solution {
-    //in a sorted and rotated array there can be atmost one place where nums[i]>(nums[i+1]%n)
     public boolean check(int[] nums) {
+        //for a rotated or sorted array at one index there will be element greater than next element so count++ for that position
+        int count=0;
         int n=nums.length;
-        int c=0;
         for(int i=0;i<n;i++){
-            if(nums[i]>nums[(i+1)%n]){
-                c++;
-            }
+            int next=nums[(i+1)%n];
+            if(nums[i]>next)
+               count++;
         }
-        return c<=1;
+        return count<=1;
     }
 }
