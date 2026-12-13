@@ -1,40 +1,35 @@
 class Solution {
     public int minDays(int[] bloomDay, int m, int k) {
-        // Not enough flowers
-        if((long)m*k>bloomDay.length) return -1;
-        int low=Integer.MAX_VALUE;
-        int high=Integer.MIN_VALUE;
-        for(int b:bloomDay){
-            low=Math.min(b,low);
-            high=Math.max(b,high);
-        }
         int ans=-1;
-        while(low<=high){
-            int mid=low+(high-low)/2;
-            if(isPossible(bloomDay,m,k,mid)){
+        int max=0;
+        for(int i:bloomDay){
+            max=Math.max(max,i);
+        }
+        int start=0,end=max;
+        while(start<=end){
+            int mid=start+(end-start)/2;
+            if(canMakeMBouq(bloomDay,m,k,mid)){
                 ans=mid;
-                high=mid-1;
+                end=mid-1;
             }
-            else{
-                low=mid+1;
-            }
+            else
+               start=mid+1;
         }
         return ans;
     }
-    private boolean isPossible(int[] bloomDay, int m, int k,int maxTime){
-        int flowers=0,bouquets=0;
-        for(int b:bloomDay){
-            if(b<=maxTime){
-                flowers++;
-                if(flowers==k){
-                    bouquets++;
-                    flowers=0;// Start counting for the next bouquet
+    private boolean canMakeMBouq(int[] bloomDay, int m, int k, int minDays){
+        int bouqCount=0,consecutiveCount=0;
+        for(int i=0;i<bloomDay.length;i++){
+            if(bloomDay[i]<=minDays){
+                consecutiveCount++;
+                if(consecutiveCount==k){
+                     bouqCount++;
+                     consecutiveCount=0;
                 }
             }
-            else{
-                flowers=0;// Consecutive flowers break
-            }
+            else
+               consecutiveCount=0;
         }
-        return bouquets>=m;
+        return bouqCount>=m;
     }
 }
