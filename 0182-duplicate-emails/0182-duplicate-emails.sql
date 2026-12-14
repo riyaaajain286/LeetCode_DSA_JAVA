@@ -1,5 +1,5 @@
 # Write your MySQL query statement below
 SELECT email AS Email
-FROM Person
+FROM Person p
 GROUP BY email
-HAVING COUNT(id)>1;
+HAVING COUNT(email)>1;
