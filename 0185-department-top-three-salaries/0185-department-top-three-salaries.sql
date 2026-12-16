@@ -1,12 +1,14 @@
 # Write your MySQL query statement below
 SELECT d.name AS Department,
-       x.name AS Employee,
-       x.salary AS Salary
-FROM Department d
-JOIN (
-    SELECT *,
-    DENSE_RANK() OVER(PARTITION BY departmentId ORDER by salary DESC) AS rnk
-    from Employee
-) x
-ON x.departmentId=d.id
-WHERE x.rnk<4;
+t.name AS Employee,
+t.salary AS Salary
+FROM (  SELECT *,
+        DENSE_RANK() OVER(
+            PARTITION BY departmentId
+            ORDER BY salary DESC
+        )AS drnk
+        FROM Employee 
+        )AS t
+JOIN Department d
+ON t.departmentId=d.id
+WHERE drnk<=3;
