@@ -1,16 +1,14 @@
 CREATE FUNCTION getNthHighestSalary(N INT) RETURNS INT
 BEGIN
+  DECLARE pos INT;
+  SET pos=N-1;
   RETURN (
       # Write your MySQL query statement below.
-      SELECT salary
-      FROM(
-      SELECT salary,
-      DENSE_RANK() OVER(
-        ORDER BY salary DESC
-      )AS drnk
+      SELECT DISTINCT salary 
       FROM Employee
-      )AS t
-      WHERE drnk=N
-      LIMIT 1
+      ORDER BY salary DESC
+    --   LIMIT = How many rows do I want?
+    --   OFFSET = How many rows should I skip first?
+      LIMIT 1 OFFSET pos
   );
 END
