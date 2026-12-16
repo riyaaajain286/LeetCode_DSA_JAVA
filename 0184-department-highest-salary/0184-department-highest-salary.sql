@@ -1,14 +1,14 @@
 # Write your MySQL query statement below
-SELECT 
-   d.name AS Department,
-   x.name AS Employee,
-   x.salary AS Salary
-   FROM(
-    SELECT
-      e.*,
-     DENSE_RANK() OVER(partition by departmentId ORDER BY salary DESC) as rnk
-     FROM  Employee e
-)as x
+SELECT d.name AS Department,
+       t.name AS Employee,
+       t.salary AS Salary
+FROM (SELECT e.*,
+        DENSE_RANK() OVER(
+        PARTITION BY departmentId
+        ORDER BY salary DESC
+        ) AS drnk
+    FROM Employee e
+    )AS t
 JOIN Department d
-ON x.departmentId=d.id
-where x.rnk=1;
+ON t.departmentId=d.id
+WHERE drnk=1;
