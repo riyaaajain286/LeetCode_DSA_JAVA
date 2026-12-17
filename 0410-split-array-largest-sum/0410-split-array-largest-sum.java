@@ -1,36 +1,38 @@
 class Solution {
+    // Same as Painters Partition of BS onAnswer
     public int splitArray(int[] nums, int k) {
-      int st=0,end=0;
-      for(int n:nums){
-        st=Math.max(st,n);
-        end+=n;
-      }
-      int ans=0;
-      while(st<=end){
-        int mid=st+(end-st)/2;
-        if(isPossible(nums,k,mid)){//search left for better min ans
-          ans=mid;
-          end=mid-1;
+        int n=nums.length;
+        int low=0,high=0;
+        for(int j:nums){
+            low=Math.max(low,j);
+            high+=j;
         }
-        else{
-          st=mid+1;
+        int ans=0;
+        while(low<=high){
+            int mid=low+(high-low)/2;
+            if(isPossible(n,nums,k,mid)){
+                ans=mid;
+                //search left for better min answer
+                high=mid-1;
+            }
+            else{
+                low=mid+1;
+            }
         }
-      }
-      return ans;
+        return ans;
     }
-
-    public static boolean isPossible(int[] arr,int m,int maxSum){
-    int n=arr.length;
-    int sum=0,subarrays=1;
-      for(int i=0;i<n;i++){
-        if(sum+arr[i]<=maxSum){
-          sum+=arr[i];
+    private static boolean isPossible(int n,int[] nums,int k,int maxAllowedSum){
+        int subarray=1;
+        int sum=0;
+        for(int i=0;i<n;i++){
+            if(sum+(nums[i])<=maxAllowedSum){
+                sum+=nums[i];   
+            }
+            else{
+                subarray++;
+                sum=nums[i];
+            }
         }
-        else{
-          subarrays++;
-          sum=arr[i];
-        }
-      }
-      return subarrays<=m;
-   }
+        return subarray<=k;
+    }
 }
