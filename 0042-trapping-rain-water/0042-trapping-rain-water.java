@@ -8,7 +8,7 @@ class Solution {
         while(l<=r){
             lmax=Math.max(lmax,height[l]);
             rmax=Math.max(rmax,height[r]);
-            if(lmax<rmax){
+            if(lmax<=rmax){
                 water+=lmax-height[l];
                 l++;
             }
