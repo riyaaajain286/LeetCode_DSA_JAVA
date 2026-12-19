@@ -1,14 +1,13 @@
 class Solution {
     public int firstMissingPositive(int[] nums) {
-        HashSet<Integer> set=new HashSet<>();
-        for(int n:nums){
-            if(n>0)
-             set.add(n);
+        int n=nums.length;
+        Set<Integer> set=new HashSet<>();
+        for(int i:nums)
+           set.add(i);
+        for(int i=1;i<=n;i++){
+            if(!set.contains(i))
+              return i;
         }
-        int ans=1;
-        while(set.contains(ans)){
-            ans++;
-        }
-        return ans;
+        return n+1;
     }
 }
