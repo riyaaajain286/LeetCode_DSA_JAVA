@@ -5,6 +5,8 @@ class Solution {
              ans.append(str);
              if(ans.toString().equals(s))
                 return true;
+             if(ans.length()>s.length())
+                return false;
         }
         return false;
     }
