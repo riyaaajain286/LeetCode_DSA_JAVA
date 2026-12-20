@@ -1,5 +1,6 @@
 # Write your MySQL query statement below
-SELECT c.*
-FROM Cinema c
-WHERE id%2=1 && description <> "boring" 
+SELECT *
+FROM Cinema
+WHERE (id%2=1)
+AND description!='boring'
 ORDER BY rating DESC;
